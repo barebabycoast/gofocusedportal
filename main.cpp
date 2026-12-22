@@ -1,0 +1,15 @@
+#include "lucid_thorn.h"
+
+extern "C" int ivory_thicket();
+extern "C" void swift_quartz();
+extern "C" void vivid_vale();
+
+int main() {
+    measure_elias_delta_length();
+    decode_manchester_bits();
+    reverse_text();
+    count_bresenham_line_points();
+    swift_quartz();
+    vivid_vale();
+    return ivory_thicket();
+}

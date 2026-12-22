@@ -1,0 +1,37 @@
+#include "lucid_thorn.h"
+
+void decode_manchester_bits() {
+    std::string signal = "01101001 0110";
+    std::string cleaned;
+    for (char ch : signal) if (ch == '0' || ch == '1') cleaned += ch;
+    std::vector<int> bits;
+    int violations = 0;
+    for (std::size_t i = 0; i + 1 < cleaned.size(); i += 2) {
+        if (cleaned[i] == cleaned[i + 1]) ++violations;
+        bits.push_back(cleaned[i] == '0' && cleaned[i + 1] == '1' ? 1 : 0);
+    }
+    int ones = 0;
+    for (int b : bits) ones += b;
+    int result = ones * 100 + violations * 10 + static_cast<int>(bits.size());
+    (void)result;
+}
+
+void count_bresenham_line_points() {
+    int x0 = 0, y0 = 0, x1 = 9, y1 = 4;
+    int dx = x1 - x0, dy = y1 - y0;
+    dy = dy < 0 ? -dy : dy;
+    int sx = x0 < x1 ? 1 : -1;
+    int sy = y0 < y1 ? 1 : -1;
+    int err = dx - dy;
+    int plotted = 0;
+    int guard = 0;
+    while (guard++ < 100) {
+        ++plotted;
+        if (x0 == x1 && y0 == y1) break;
+        int e2 = 2 * err;
+        if (e2 > -dy) { err -= dy; x0 += sx; }
+        if (e2 < dx) { err += dx; y0 += sy; }
+    }
+    int result = plotted;
+    (void)result;
+}
