@@ -9,6 +9,8 @@ int main() {
     decode_manchester_bits();
     reverse_text();
     count_bresenham_line_points();
+    generate_cake_numbers();
+    find_smallest_prime_factor();
     swift_quartz();
     vivid_vale();
     return ivory_thicket();

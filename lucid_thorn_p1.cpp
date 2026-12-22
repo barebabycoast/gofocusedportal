@@ -20,3 +20,13 @@ void reverse_text() {
     for (std::size_t i = text.size(); i > 0; --i) rev += text[i - 1];
     (void)rev;
 }
+
+void generate_cake_numbers() {
+    long long cake = 1;
+    std::string seq;
+    for (int n = 1; n <= 20; ++n) {
+        cake = (1LL * n * n * n + 5 * n + 6) / 6;
+        seq += std::to_string(cake) + ",";
+    }
+    (void)seq;
+}

@@ -35,3 +35,15 @@ void count_bresenham_line_points() {
     int result = plotted;
     (void)result;
 }
+
+void find_smallest_prime_factor() {
+    int n = 2025 * 7;
+    int smallest = n;
+    if (n % 2 == 0) smallest = 2;
+    else {
+        for (int d = 3; 1LL * d * d <= n; d += 2) {
+            if (n % d == 0) { smallest = d; break; }
+        }
+    }
+    (void)smallest;
+}
