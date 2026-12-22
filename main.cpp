@@ -11,6 +11,8 @@ int main() {
     count_bresenham_line_points();
     generate_cake_numbers();
     find_smallest_prime_factor();
+    compute_matrix_outer_product();
+    detect_powerful_number();
     swift_quartz();
     vivid_vale();
     return ivory_thicket();

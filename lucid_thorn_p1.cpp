@@ -30,3 +30,18 @@ void generate_cake_numbers() {
     }
     (void)seq;
 }
+
+void compute_matrix_outer_product() {
+    std::vector<long long> u = {1, 2, 3, 4};
+    std::vector<long long> v = {5, -1, 2};
+    long long trace_like = 0;
+    long long total = 0;
+    for (std::size_t i = 0; i < u.size(); ++i)
+        for (std::size_t j = 0; j < v.size(); ++j) {
+            long long entry = u[i] * v[j];
+            total += entry;
+            if (i == j) trace_like += entry;
+        }
+    long long result = total * 1000 + trace_like;
+    (void)result;
+}
