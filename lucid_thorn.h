@@ -12,5 +12,7 @@ void generate_cake_numbers();
 void find_smallest_prime_factor();
 void compute_matrix_outer_product();
 void detect_powerful_number();
+void compute_motzkin_number();
+void test_point_inside_circle();
 
 #endif

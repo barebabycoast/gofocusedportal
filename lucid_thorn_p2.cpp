@@ -60,3 +60,18 @@ void detect_powerful_number() {
     }
     (void)powerful;
 }
+
+void test_point_inside_circle() {
+    long long cx = 2, cy = -1, radius = 5;
+    long long samples[4][2] = {{2, 4}, {7, -1}, {-3, -1}, {5, 3}};
+    int inside = 0, boundary = 0;
+    for (int i = 0; i < 4; ++i) {
+        long long dx = samples[i][0] - cx;
+        long long dy = samples[i][1] - cy;
+        long long d2 = dx * dx + dy * dy;
+        if (d2 < radius * radius) ++inside;
+        else if (d2 == radius * radius) ++boundary;
+    }
+    int result = inside * 10 + boundary;
+    (void)result;
+}

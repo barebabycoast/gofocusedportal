@@ -13,6 +13,8 @@ int main() {
     find_smallest_prime_factor();
     compute_matrix_outer_product();
     detect_powerful_number();
+    compute_motzkin_number();
+    test_point_inside_circle();
     swift_quartz();
     vivid_vale();
     return ivory_thicket();

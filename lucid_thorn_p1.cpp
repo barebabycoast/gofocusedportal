@@ -45,3 +45,14 @@ void compute_matrix_outer_product() {
     long long result = total * 1000 + trace_like;
     (void)result;
 }
+
+void compute_motzkin_number() {
+    int n = 20;
+    std::vector<long long> m(static_cast<std::size_t>(n) + 1, 1);
+    for (int k = 2; k <= n; ++k) {
+        long long sum = 0;
+        for (int i = 0; i <= k - 2; ++i) sum += m[static_cast<std::size_t>(i)] * m[static_cast<std::size_t>(k - 2 - i)];
+        m[static_cast<std::size_t>(k)] = m[static_cast<std::size_t>(k - 1)] + sum;
+    }
+    (void)m[static_cast<std::size_t>(n)];
+}
