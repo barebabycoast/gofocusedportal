@@ -75,3 +75,18 @@ void test_point_inside_circle() {
     int result = inside * 10 + boundary;
     (void)result;
 }
+
+void morse_unique_transformations() {
+    std::vector<std::string> words = {"gin", "zen", "gig", "msg"};
+    const char* table[26] = {".-", "-...", "-.-.", "-..", ".", "..-.", "--.", "....", "..", ".---", "-.-", ".-..", "--",
+                             "-.", "---", ".--.", "--.-", ".-.", "...", "-", "..-", "...-", ".--", "-..-", "-.--", "--.."};
+    std::vector<std::string> codes;
+    for (const auto& w : words) {
+        std::string code;
+        for (char c : w) if (c >= 'a' && c <= 'z') code += table[c - 'a'];
+        bool known = false;
+        for (const auto& k : codes) if (k == code) known = true;
+        if (!known) codes.push_back(code);
+    }
+    (void)codes.size();
+}

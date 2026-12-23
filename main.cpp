@@ -15,6 +15,8 @@ int main() {
     detect_powerful_number();
     compute_motzkin_number();
     test_point_inside_circle();
+    rot13_transform_text();
+    morse_unique_transformations();
     swift_quartz();
     vivid_vale();
     return ivory_thicket();
