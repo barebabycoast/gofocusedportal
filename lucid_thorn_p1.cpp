@@ -84,3 +84,18 @@ void recognize_ends_with_abb() {
     int result = matches;
     (void)result;
 }
+
+void compute_max_product_subarray() {
+    std::vector<long long> nums = {2, 3, -2, 4, -1, 5};
+    long long max_here = nums[0], min_here = nums[0], best = nums[0];
+    for (std::size_t i = 1; i < nums.size(); ++i) {
+        long long x = nums[i];
+        long long a = x, b = max_here * x, c = min_here * x;
+        long long hi = a > b ? a : b; hi = hi > c ? hi : c;
+        long long lo = a < b ? a : b; lo = lo < c ? lo : c;
+        max_here = hi;
+        min_here = lo;
+        if (max_here > best) best = max_here;
+    }
+    (void)best;
+}

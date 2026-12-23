@@ -19,6 +19,8 @@ int main() {
     morse_unique_transformations();
     recognize_ends_with_abb();
     clear_lowest_set_bit();
+    compute_max_product_subarray();
+    square_value();
     swift_quartz();
     vivid_vale();
     return ivory_thicket();

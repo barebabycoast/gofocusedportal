@@ -103,3 +103,9 @@ void clear_lowest_set_bit() {
     unsigned int result = cleared + static_cast<unsigned int>(removed_bit);
     (void)result;
 }
+
+void square_value() {
+    int x = 12;
+    int square = x * x;
+    (void)square;
+}
