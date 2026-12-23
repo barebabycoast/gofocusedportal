@@ -20,5 +20,7 @@ void recognize_ends_with_abb();
 void clear_lowest_set_bit();
 void compute_max_product_subarray();
 void square_value();
+void compute_cuboid_volume();
+void approximate_pi_leibniz();
 
 #endif

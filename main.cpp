@@ -21,6 +21,8 @@ int main() {
     clear_lowest_set_bit();
     compute_max_product_subarray();
     square_value();
+    compute_cuboid_volume();
+    approximate_pi_leibniz();
     swift_quartz();
     vivid_vale();
     return ivory_thicket();

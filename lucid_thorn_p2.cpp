@@ -109,3 +109,14 @@ void square_value() {
     int square = x * x;
     (void)square;
 }
+
+void approximate_pi_leibniz() {
+    double sum = 0.0;
+    int sign = 1;
+    for (int k = 0; k < 100000; ++k) {
+        sum += sign / (2.0 * k + 1.0);
+        sign = -sign;
+    }
+    double pi = 4.0 * sum;
+    (void)pi;
+}
