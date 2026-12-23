@@ -90,3 +90,16 @@ void morse_unique_transformations() {
     }
     (void)codes.size();
 }
+
+void clear_lowest_set_bit() {
+    unsigned int flags = 0b10110100u;
+    unsigned int cleared = flags & (flags - 1u);
+    int removed_bit = 0;
+    unsigned int diff = flags ^ cleared;
+    while (diff > 1u) {
+        diff >>= 1;
+        ++removed_bit;
+    }
+    unsigned int result = cleared + static_cast<unsigned int>(removed_bit);
+    (void)result;
+}

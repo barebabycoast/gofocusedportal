@@ -17,6 +17,8 @@ int main() {
     test_point_inside_circle();
     rot13_transform_text();
     morse_unique_transformations();
+    recognize_ends_with_abb();
+    clear_lowest_set_bit();
     swift_quartz();
     vivid_vale();
     return ivory_thicket();

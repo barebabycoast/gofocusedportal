@@ -69,3 +69,18 @@ void rot13_transform_text() {
     for (char c : text) if ((c | 32) >= 'a' && (c | 32) <= 'z') ++letters;
     (void)letters;
 }
+
+void recognize_ends_with_abb() {
+    std::string text = "ababbabbbababb";
+    int state = 0;
+    int matches = 0;
+    for (char c : text) {
+        if (state == 0) state = c == 'a' ? 1 : 0;
+        else if (state == 1) state = c == 'b' ? 2 : 1;
+        else if (state == 2) state = c == 'b' ? 3 : 1;
+        else state = c == 'b' ? 3 : 1;
+        if (state == 3) matches++;
+    }
+    int result = matches;
+    (void)result;
+}

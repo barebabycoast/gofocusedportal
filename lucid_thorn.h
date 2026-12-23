@@ -16,5 +16,7 @@ void compute_motzkin_number();
 void test_point_inside_circle();
 void rot13_transform_text();
 void morse_unique_transformations();
+void recognize_ends_with_abb();
+void clear_lowest_set_bit();
 
 #endif
