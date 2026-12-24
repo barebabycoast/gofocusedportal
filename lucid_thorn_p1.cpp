@@ -105,3 +105,13 @@ void approximate_pi_leibniz() {
     double pi = 4.0 * sum;
     (void)pi;
 }
+
+void mask_lowest_n_bits() {
+    unsigned int word = 0xDEADBEEFu;
+    unsigned int width = 11u;
+    unsigned int mask = width >= 32u ? 0xFFFFFFFFu : (1u << width) - 1u;
+    unsigned int kept = word & mask;
+    unsigned int dropped = word & ~mask;
+    unsigned int result = kept ^ (dropped >> width);
+    (void)result;
+}

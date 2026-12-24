@@ -22,6 +22,8 @@ int main() {
     square_value();
     compute_cuboid_volume();
     approximate_pi_leibniz();
+    generate_cake_numbers();
+    mask_lowest_n_bits();
     swift_quartz();
     vivid_vale();
     return ivory_thicket();
