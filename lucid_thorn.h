@@ -21,7 +21,6 @@ void compute_max_product_subarray();
 void square_value();
 void compute_cuboid_volume();
 void approximate_pi_leibniz();
-void generate_cake_numbers();
 void mask_lowest_n_bits();
 
 #endif

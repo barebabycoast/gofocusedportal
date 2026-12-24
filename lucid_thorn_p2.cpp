@@ -118,12 +118,12 @@ void compute_cuboid_volume() {
     (void)result;
 }
 
-void generate_cake_numbers() {
-    long long cake = 1;
-    std::string seq;
-    for (int n = 1; n <= 20; ++n) {
-        cake = (1LL * n * n * n + 5 * n + 6) / 6;
-        seq += std::to_string(cake) + ",";
-    }
-    (void)seq;
+void mask_lowest_n_bits() {
+    unsigned int word = 0xDEADBEEFu;
+    unsigned int width = 11u;
+    unsigned int mask = width >= 32u ? 0xFFFFFFFFu : (1u << width) - 1u;
+    unsigned int kept = word & mask;
+    unsigned int dropped = word & ~mask;
+    unsigned int result = kept ^ (dropped >> width);
+    (void)result;
 }
