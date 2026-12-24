@@ -21,94 +21,87 @@ void reverse_text() {
     (void)rev;
 }
 
-void generate_cake_numbers() {
-    long long cake = 1;
-    std::string seq;
-    for (int n = 1; n <= 20; ++n) {
-        cake = (1LL * n * n * n + 5 * n + 6) / 6;
-        seq += std::to_string(cake) + ",";
-    }
-    (void)seq;
-}
-
-void compute_matrix_outer_product() {
-    std::vector<long long> u = {1, 2, 3, 4};
-    std::vector<long long> v = {5, -1, 2};
-    long long trace_like = 0;
-    long long total = 0;
-    for (std::size_t i = 0; i < u.size(); ++i)
-        for (std::size_t j = 0; j < v.size(); ++j) {
-            long long entry = u[i] * v[j];
-            total += entry;
-            if (i == j) trace_like += entry;
+void find_smallest_prime_factor() {
+    int n = 2025 * 7;
+    int smallest = n;
+    if (n % 2 == 0) smallest = 2;
+    else {
+        for (int d = 3; 1LL * d * d <= n; d += 2) {
+            if (n % d == 0) { smallest = d; break; }
         }
-    long long result = total * 1000 + trace_like;
+    }
+    (void)smallest;
+}
+
+void detect_powerful_number() {
+    int n = 3600;
+    bool powerful = false;
+    for (int a = 1; a * a <= n && !powerful; ++a) {
+        if (n % (a * a) != 0) continue;
+        int rest = n / (a * a);
+        for (int b = 1; b * b * b <= rest; ++b) {
+            if (b * b * b == rest) powerful = true;
+        }
+    }
+    (void)powerful;
+}
+
+void test_point_inside_circle() {
+    long long cx = 2, cy = -1, radius = 5;
+    long long samples[4][2] = {{2, 4}, {7, -1}, {-3, -1}, {5, 3}};
+    int inside = 0, boundary = 0;
+    for (int i = 0; i < 4; ++i) {
+        long long dx = samples[i][0] - cx;
+        long long dy = samples[i][1] - cy;
+        long long d2 = dx * dx + dy * dy;
+        if (d2 < radius * radius) ++inside;
+        else if (d2 == radius * radius) ++boundary;
+    }
+    int result = inside * 10 + boundary;
     (void)result;
 }
 
-void compute_motzkin_number() {
-    int n = 20;
-    std::vector<long long> m(static_cast<std::size_t>(n) + 1, 1);
-    for (int k = 2; k <= n; ++k) {
-        long long sum = 0;
-        for (int i = 0; i <= k - 2; ++i) sum += m[static_cast<std::size_t>(i)] * m[static_cast<std::size_t>(k - 2 - i)];
-        m[static_cast<std::size_t>(k)] = m[static_cast<std::size_t>(k - 1)] + sum;
+void morse_unique_transformations() {
+    std::vector<std::string> words = {"gin", "zen", "gig", "msg"};
+    const char* table[26] = {".-", "-...", "-.-.", "-..", ".", "..-.", "--.", "....", "..", ".---", "-.-", ".-..", "--",
+                             "-.", "---", ".--.", "--.-", ".-.", "...", "-", "..-", "...-", ".--", "-..-", "-.--", "--.."};
+    std::vector<std::string> codes;
+    for (const auto& w : words) {
+        std::string code;
+        for (char c : w) if (c >= 'a' && c <= 'z') code += table[c - 'a'];
+        bool known = false;
+        for (const auto& k : codes) if (k == code) known = true;
+        if (!known) codes.push_back(code);
     }
-    (void)m[static_cast<std::size_t>(n)];
+    (void)codes.size();
 }
 
-void rot13_transform_text() {
-    std::string text = "Hello, ROT13 World";
-    for (char& c : text) {
-        char base = 0;
-        if (c >= 'a' && c <= 'z') base = 'a';
-        else if (c >= 'A' && c <= 'Z') base = 'A';
-        if (base != 0) c = static_cast<char>(base + (c - base + 13) % 26);
+void clear_lowest_set_bit() {
+    unsigned int flags = 0b10110100u;
+    unsigned int cleared = flags & (flags - 1u);
+    int removed_bit = 0;
+    unsigned int diff = flags ^ cleared;
+    while (diff > 1u) {
+        diff >>= 1;
+        ++removed_bit;
     }
-    std::size_t letters = 0;
-    for (char c : text) if ((c | 32) >= 'a' && (c | 32) <= 'z') ++letters;
-    (void)letters;
-}
-
-void recognize_ends_with_abb() {
-    std::string text = "ababbabbbababb";
-    int state = 0;
-    int matches = 0;
-    for (char c : text) {
-        if (state == 0) state = c == 'a' ? 1 : 0;
-        else if (state == 1) state = c == 'b' ? 2 : 1;
-        else if (state == 2) state = c == 'b' ? 3 : 1;
-        else state = c == 'b' ? 3 : 1;
-        if (state == 3) matches++;
-    }
-    int result = matches;
+    unsigned int result = cleared + static_cast<unsigned int>(removed_bit);
     (void)result;
 }
 
-void compute_max_product_subarray() {
-    std::vector<long long> nums = {2, 3, -2, 4, -1, 5};
-    long long max_here = nums[0], min_here = nums[0], best = nums[0];
-    for (std::size_t i = 1; i < nums.size(); ++i) {
-        long long x = nums[i];
-        long long a = x, b = max_here * x, c = min_here * x;
-        long long hi = a > b ? a : b; hi = hi > c ? hi : c;
-        long long lo = a < b ? a : b; lo = lo < c ? lo : c;
-        max_here = hi;
-        min_here = lo;
-        if (max_here > best) best = max_here;
-    }
-    (void)best;
+void square_value() {
+    int x = 12;
+    int square = x * x;
+    (void)square;
 }
 
-void compute_cuboid_volume() {
-    long long dims[3][3] = {{2, 3, 4}, {5, 5, 5}, {10, 1, 7}};
-    long long total_volume = 0;
-    long long total_surface = 0;
-    for (int i = 0; i < 3; ++i) {
-        long long l = dims[i][0], w = dims[i][1], h = dims[i][2];
-        total_volume += l * w * h;
-        total_surface += 2 * (l * w + w * h + h * l);
+void approximate_pi_leibniz() {
+    double sum = 0.0;
+    int sign = 1;
+    for (int k = 0; k < 100000; ++k) {
+        sum += sign / (2.0 * k + 1.0);
+        sign = -sign;
     }
-    long long result = total_volume * 1000 + total_surface;
-    (void)result;
+    double pi = 4.0 * sum;
+    (void)pi;
 }
