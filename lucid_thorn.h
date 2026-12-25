@@ -22,5 +22,7 @@ void square_value();
 void compute_cuboid_volume();
 void approximate_pi_leibniz();
 void mask_lowest_n_bits();
+void generate_cake_numbers();
+void compute_cumulative_distribution();
 
 #endif

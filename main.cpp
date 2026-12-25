@@ -23,6 +23,8 @@ int main() {
     compute_cuboid_volume();
     approximate_pi_leibniz();
     mask_lowest_n_bits();
+    generate_cake_numbers();
+    compute_cumulative_distribution();
     swift_quartz();
     vivid_vale();
     return ivory_thicket();
