@@ -106,12 +106,14 @@ void approximate_pi_leibniz() {
     (void)pi;
 }
 
-void generate_cake_numbers() {
-    long long cake = 1;
-    std::string seq;
-    for (int n = 1; n <= 20; ++n) {
-        cake = (1LL * n * n * n + 5 * n + 6) / 6;
-        seq += std::to_string(cake) + ",";
+void compute_cumulative_distribution() {
+    std::vector<int> freq = {2, 5, 3, 7, 1};
+    std::vector<int> cumulative;
+    int running = 0;
+    for (int f : freq) {
+        running += f;
+        cumulative.push_back(running);
     }
-    (void)seq;
+    double below_median_fraction = running > 0 ? static_cast<double>(cumulative[1]) / running : 0.0;
+    (void)below_median_fraction;
 }
